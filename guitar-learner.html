@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simply the Best – Guitar for Nastasia</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --cream: #FAF7F2;
+    --warm: #F2EBE0;
+    --gold: #C4933A;
+    --gold-light: #E8C87A;
+    --brown: #5C3D1E;
+    --dark: #1A1208;
+    --green: #2D6A4F;
+    --green-light: #52B788;
+    --muted: #8B7355;
+    --string: #C4933A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--dark);
+    padding: 24px 20px 20px;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  header h1 em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  header .subtitle {
+    color: #999;
+    font-size: 12px;
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  .days-nav {
+    display: flex;
+    gap: 6px;
+    padding: 16px 16px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .days-nav::-webkit-scrollbar { display: none; }
+
+  .day-btn {
+    flex: 0 0 auto;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1.5px solid #ddd;
+    background: white;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .day-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+  }
+
+  .day-btn.done {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  .day-btn:hover:not(.active) {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .day-panel {
+    display: none;
+    padding: 20px 16px 40px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .day-panel.active { display: block; }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--brown);
+    margin-bottom: 4px;
+  }
+
+  .day-goal {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E5D9C8;
+  }
+
+  .step-card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border: 1.5px solid #EEE;
+    transition: border-color .2s;
+  }
+
+  .step-card.completed {
+    border-color: var(--green-light);
+    background: #F0FAF5;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .step-check {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all .2s;
+    margin-top: 2px;
+    font-size: 14px;
+    background: white;
+  }
+
+  .step-card.completed .step-check {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  .step-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--dark);
+    line-height: 1.4;
+  }
+
+  .step-body {
+    margin-top: 10px;
+    padding-left: 40px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  .step-body p { margin-bottom: 6px; }
+
+  .tip-box {
+    background: #FFF8EC;
+    border-left: 3px solid var(--gold);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #7A5C1E;
+    line-height: 1.6;
+  }
+
+  /* Chord Diagram */
+  .chord-diagram {
+    display: inline-block;
+    text-align: center;
+    margin: 8px 12px 8px 0;
+  }
+
+  .chord-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--brown);
+    margin-bottom: 4px;
+  }
+
+  .chord-grid {
+    display: inline-block;
+    position: relative;
+  }
+
+  .chord-svg {
+    display: block;
+  }
+
+  .chords-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+    padding: 16px;
+    background: #FAF3E8;
+    border-radius: 10px;
+  }
+
+  .progress-bar-wrap {
+    background: #EEE;
+    border-radius: 10px;
+    height: 8px;
+    margin: 16px 0;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--green-light));
+    border-radius: 10px;
+    transition: width .5s ease;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: -12px;
+    margin-bottom: 14px;
+  }
+
+  .done-btn {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .done-btn:hover { background: #245c3f; }
+
+  .day-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .song-section {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    margin-top: 14px;
+  }
+
+  .lyric-line {
+    font-size: 13px;
+    color: #333;
+    padding: 3px 0;
+    border-bottom: 1px dotted #ddd;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lyric-chord {
+    font-weight: 700;
+    color: var(--brown);
+    font-size: 12px;
+    min-width: 28px;
+    background: #F2EBE0;
+    padding: 1px 6px;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .celebrate {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #FFF8EC, #F0FAF5);
+    border-radius: 12px;
+    margin-top: 20px;
+  }
+  .celebrate .emoji { font-size: 40px; }
+  .celebrate h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--brown);
+    margin: 10px 0 6px;
+  }
+  .celebrate p { font-size: 13px; color: var(--muted); }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Your Guitar Journey</div>
+  <h1>Simply the <em>Best</em></h1>
+  <div class="subtitle">Noah Reid • Schitt's Creek • Taylor Guitar • You</div>
+</header>
+
+<div class="days-nav" id="daysNav">
+  <button class="day-btn active" onclick="showDay(0)">Day 1 – Hold It</button>
+  <button class="day-btn" onclick="showDay(1)">Day 2 – First Chord</button>
+  <button class="day-btn" onclick="showDay(2)">Day 3 – Two Chords</button>
+  <button class="day-btn" onclick="showDay(3)">Day 4 – Switch</button>
+  <button class="day-btn" onclick="showDay(4)">Day 5 – The Song</button>
+</div>
+
+<!-- DAY 1 -->
+<div class="day-panel active" id="day-0">
+  <br>
+  <div class="day-title">Day 1: Just Hold It 🎸</div>
+  <div class="day-goal">Goal: Get comfortable touching the guitar. That's it. No music today.</div>
+
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-0" style="width:0%"></div></div>
+  <div class="progress-label" id="prog-label-0">0 / 4 steps</div>
+
+  <div class="step-card" id="d0s0">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(0,0)">○</div>
+      <div class="step-title">Pick up the guitar and sit with it</div>
+    </div>
+    <div class="step-body">
+      <p>Sit on a chair. Rest the guitar body on your right thigh (right-handed) or left thigh (left-handed). The neck points to your left if right-handed.</p>
+      <p>Let it rest against your chest. It should feel stable without gripping tight.</p>
+      <div class="tip-box">⏱ Just 2 minutes. You're not playing yet. You're just meeting the instrument.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d0s1">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(0,1)">○</div>
+      <div class="step-title">Learn the parts of your Taylor</div>
+    </div>
+    <div class="step-body">
+      <p><strong>Headstock</strong> – the top with the tuning pegs (you saw those in your photo)</p>
+      <p><strong>Neck</strong> – the long part. Your left hand goes here.</p>
+      <p><strong>Body</strong> – the big wooden part. Your right hand strums here, over the hole.</p>
+      <p><strong>Strings</strong> – 6 of them. Thickest = lowest sound. Thinnest = highest.</p>
+      <div class="tip-box">🎯 Run your finger across all 6 strings slowly. Just feel them vibrate. Amazing, right?</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d0s2">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(0,2)">○</div>
+      <div class="step-title">Learn your left hand fingers</div>
+    </div>
+    <div class="step-body">
+      <p>Guitarists number fingers on the <strong>left hand</strong>:</p>
+      <p>Index = 1 &nbsp;|&nbsp; Middle = 2 &nbsp;|&nbsp; Ring = 3 &nbsp;|&nbsp; Pinky = 4</p>
+      <p>Look at your fingertips. Your left-hand fingers will press strings down onto the frets (the metal bars on the neck).</p>
+      <div class="tip-box">💡 Press your fingertip on any single string between two frets and strum with your right hand. Hear it? That's you making music.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d0s3">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(0,3)">○</div>
+      <div class="step-title">Strum it open (no fingers on neck yet)</div>
+    </div>
+    <div class="step-body">
+      <p>With your right thumb or a pick, strum ALL 6 strings slowly downward. Don't press anything with your left hand yet.</p>
+      <p>Strum 5 times slowly. Listen to the sound.</p>
+      <div class="tip-box">✨ You just strummed a guitar. Seriously. That's real. Don't skip past this moment.</div>
+    </div>
+  </div>
+
+  <button class="done-btn" onclick="markDayDone(0)">✓ Day 1 Complete – I Did It!</button>
+</div>
+
+<!-- DAY 2 -->
+<div class="day-panel" id="day-1">
+  <br>
+  <div class="day-title">Day 2: One Chord – G 🟡</div>
+  <div class="day-goal">Goal: Learn G chord and strum it. This chord opens the whole song.</div>
+
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-1" style="width:0%"></div></div>
+  <div class="progress-label" id="prog-label-1">0 / 4 steps</div>
+
+  <div class="step-card" id="d1s0">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(1,0)">○</div>
+      <div class="step-title">Look at the G chord diagram</div>
+    </div>
+    <div class="step-body">
+      <p>The grid below = your guitar neck. Vertical lines = strings. Horizontal lines = frets. Dots = where to place fingers.</p>
+
+      <div class="chords-row">
+        <div class="chord-diagram">
+          <div class="chord-name">G</div>
+          <!-- G chord: finger 2 on low E string fret 3, finger 1 on A string fret 2, finger 3 on B string fret 3, finger 4 on high e fret 3 -->
+          <svg class="chord-svg" width="80" height="100" viewBox="0 0 80 100">
+            <!-- nut -->
+            <rect x="10" y="8" width="60" height="4" fill="#5C3D1E" rx="1"/>
+            <!-- strings (6 vertical lines) -->
+            <line x1="10" y1="12" x2="10" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="22" y1="12" x2="22" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="34" y1="12" x2="34" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="46" y1="12" x2="46" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="58" y1="12" x2="58" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="70" y1="12" x2="70" y2="95" stroke="#999" stroke-width="1.5"/>
+            <!-- frets (4 horizontal lines) -->
+            <line x1="10" y1="33" x2="70" y2="33" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="54" x2="70" y2="54" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="75" x2="70" y2="75" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="95" x2="70" y2="95" stroke="#ccc" stroke-width="1"/>
+            <!-- G chord dots -->
+            <!-- Low E (x=10) fret 3 = y between 75 and 95 → y=85 -->
+            <circle cx="10" cy="85" r="7" fill="#C4933A"/>
+            <text x="10" y="89" text-anchor="middle" font-size="9" fill="white" font-weight="bold">2</text>
+            <!-- A string (x=22) fret 2 = y between 54 and 75 → y=64 -->
+            <circle cx="22" cy="64" r="7" fill="#C4933A"/>
+            <text x="22" y="68" text-anchor="middle" font-size="9" fill="white" font-weight="bold">1</text>
+            <!-- B string (x=58) fret 3 → y=85 -->
+            <circle cx="58" cy="85" r="7" fill="#C4933A"/>
+            <text x="58" y="89" text-anchor="middle" font-size="9" fill="white" font-weight="bold">3</text>
+            <!-- high e (x=70) fret 3 → y=85 -->
+            <circle cx="70" cy="85" r="7" fill="#C4933A"/>
+            <text x="70" y="89" text-anchor="middle" font-size="9" fill="white" font-weight="bold">4</text>
+            <!-- Open strings (O) above nut -->
+            <text x="34" y="6" text-anchor="middle" font-size="9" fill="#2D6A4F">O</text>
+            <text x="46" y="6" text-anchor="middle" font-size="9" fill="#2D6A4F">O</text>
+          </svg>
+          <div style="font-size:10px;color:#888;margin-top:4px;">Finger numbers shown</div>
+        </div>
+        <div style="font-size:12px;color:#555;flex:1;padding-top:6px;line-height:1.9;">
+          <strong>Finger 1 (index)</strong> → A string, 2nd fret<br>
+          <strong>Finger 2 (middle)</strong> → Low E string, 3rd fret<br>
+          <strong>Finger 3 (ring)</strong> → B string, 3rd fret<br>
+          <strong>Finger 4 (pinky)</strong> → High e string, 3rd fret<br>
+          <span style="color:var(--green)">○ = play open (no finger)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d1s1">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(1,1)">○</div>
+      <div class="step-title">Place your fingers for G</div>
+    </div>
+    <div class="step-body">
+      <p>Place fingers one at a time. Don't rush. Press down firmly with your fingertips, as close to the fret as possible (the metal bar, not on top of it).</p>
+      <p>Your fingers should be curved, like you're holding a small ball. Avoid flat fingers that accidentally touch other strings.</p>
+      <div class="tip-box">😬 It WILL hurt a little. Your fingertips need to toughen up. This is normal and lasts about 1–2 weeks. Every guitarist goes through this exact thing.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d1s2">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(1,2)">○</div>
+      <div class="step-title">Strum G and listen for buzzing</div>
+    </div>
+    <div class="step-body">
+      <p>Strum slowly downward across all 6 strings. Does it ring clearly or buzz?</p>
+      <p><strong>If it buzzes:</strong> press down harder, or move your finger closer to the fret wire (the metal bar).</p>
+      <p><strong>If one string doesn't ring:</strong> check that a neighboring finger isn't accidentally touching it.</p>
+      <div class="tip-box">🎯 Get even 3 clear strings ringing = total win for today.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d1s3">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(1,3)">○</div>
+      <div class="step-title">Strum G 10 times slowly</div>
+    </div>
+    <div class="step-body">
+      <p>Strum down, pause 2 seconds, strum again. Ten times. Count out loud. Each strum = one beat.</p>
+      <p>No rush. No rhythm required yet. Just: press, strum, hear it, repeat.</p>
+      <div class="tip-box">🏆 You just played a G chord. That's the MAIN chord of Simply the Best. Half the song is this one chord.</div>
+    </div>
+  </div>
+
+  <button class="done-btn" onclick="markDayDone(1)">✓ Day 2 Complete – I Know G!</button>
+</div>
+
+<!-- DAY 3 -->
+<div class="day-panel" id="day-2">
+  <br>
+  <div class="day-title">Day 3: Add Em and C 🟢</div>
+  <div class="day-goal">Goal: Learn Em and C. You'll now know 3 of the 4 chords in the song.</div>
+
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-2" style="width:0%"></div></div>
+  <div class="progress-label" id="prog-label-2">0 / 4 steps</div>
+
+  <div class="step-card" id="d2s0">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(2,0)">○</div>
+      <div class="step-title">Learn Em (the easiest chord in guitar)</div>
+    </div>
+    <div class="step-body">
+      <div class="chords-row">
+        <div class="chord-diagram">
+          <div class="chord-name">Em</div>
+          <svg class="chord-svg" width="80" height="100" viewBox="0 0 80 100">
+            <rect x="10" y="8" width="60" height="4" fill="#5C3D1E" rx="1"/>
+            <line x1="10" y1="12" x2="10" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="22" y1="12" x2="22" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="34" y1="12" x2="34" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="46" y1="12" x2="46" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="58" y1="12" x2="58" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="70" y1="12" x2="70" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="10" y1="33" x2="70" y2="33" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="54" x2="70" y2="54" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="75" x2="70" y2="75" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="95" x2="70" y2="95" stroke="#ccc" stroke-width="1"/>
+            <!-- Em: finger 1 on A string fret 2, finger 2 on D string fret 2 -->
+            <circle cx="22" cy="43" r="7" fill="#2D6A4F"/>
+            <text x="22" y="47" text-anchor="middle" font-size="9" fill="white" font-weight="bold">1</text>
+            <circle cx="34" cy="43" r="7" fill="#2D6A4F"/>
+            <text x="34" y="47" text-anchor="middle" font-size="9" fill="white" font-weight="bold">2</text>
+            <!-- All open -->
+            <text x="10" y="6" text-anchor="middle" font-size="9" fill="#2D6A4F">O</text>
+            <text x="46" y="6" text-anchor="middle" font-size="9" fill="#2D6A4F">O</text>
+            <text x="58" y="6" text-anchor="middle" font-size="9" fill="#2D6A4F">O</text>
+            <text x="70" y="6" text-anchor="middle" font-size="9" fill="#2D6A4F">O</text>
+          </svg>
+        </div>
+        <div style="font-size:12px;color:#555;flex:1;padding-top:6px;line-height:1.9;">
+          <strong>ONLY 2 fingers!</strong><br>
+          Finger 1 → A string, 2nd fret<br>
+          Finger 2 → D string, 2nd fret<br>
+          Strum ALL 6 strings ✓
+        </div>
+      </div>
+      <div class="tip-box">💚 Em is the easiest chord on guitar. Just 2 fingers. Strum it now. Sounds haunting and beautiful.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d2s1">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(2,1)">○</div>
+      <div class="step-title">Learn C chord</div>
+    </div>
+    <div class="step-body">
+      <div class="chords-row">
+        <div class="chord-diagram">
+          <div class="chord-name">C</div>
+          <svg class="chord-svg" width="80" height="100" viewBox="0 0 80 100">
+            <rect x="10" y="8" width="60" height="4" fill="#5C3D1E" rx="1"/>
+            <line x1="10" y1="12" x2="10" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="22" y1="12" x2="22" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="34" y1="12" x2="34" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="46" y1="12" x2="46" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="58" y1="12" x2="58" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="70" y1="12" x2="70" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="10" y1="33" x2="70" y2="33" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="54" x2="70" y2="54" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="75" x2="70" y2="75" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="95" x2="70" y2="95" stroke="#ccc" stroke-width="1"/>
+            <!-- C: finger 1 B string fret1, finger 2 D string fret2, finger 3 A string fret3 -->
+            <circle cx="58" cy="22" r="7" fill="#C4933A"/>
+            <text x="58" y="26" text-anchor="middle" font-size="9" fill="white" font-weight="bold">1</text>
+            <circle cx="34" cy="43" r="7" fill="#C4933A"/>
+            <text x="34" y="47" text-anchor="middle" font-size="9" fill="white" font-weight="bold">2</text>
+            <circle cx="22" cy="64" r="7" fill="#C4933A"/>
+            <text x="22" y="68" text-anchor="middle" font-size="9" fill="white" font-weight="bold">3</text>
+            <!-- Low E muted, others open -->
+            <text x="10" y="6" text-anchor="middle" font-size="9" fill="#cc3333">X</text>
+            <text x="46" y="6" text-anchor="middle" font-size="9" fill="#2D6A4F">O</text>
+            <text x="70" y="6" text-anchor="middle" font-size="9" fill="#2D6A4F">O</text>
+          </svg>
+        </div>
+        <div style="font-size:12px;color:#555;flex:1;padding-top:6px;line-height:1.9;">
+          Finger 1 → B string, 1st fret<br>
+          Finger 2 → D string, 2nd fret<br>
+          Finger 3 → A string, 3rd fret<br>
+          <span style="color:#cc3333">X = don't strum low E</span>
+        </div>
+      </div>
+      <div class="tip-box">💡 C is trickier. Take your time placing each finger. If it buzzes, adjust pressure. You may need 10–15 attempts — totally normal.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d2s2">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(2,2)">○</div>
+      <div class="step-title">Practice switching: G → Em</div>
+    </div>
+    <div class="step-body">
+      <p>Hold G → strum once → lift fingers → place Em → strum once. Repeat 5 times.</p>
+      <p>The switch will feel slow and clunky. That is 100% correct and expected. Speed comes from repetition — days from now, not today.</p>
+      <div class="tip-box">⏱ Aim for 1 switch every 3–4 seconds. Don't rush. Accuracy over speed always.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d2s3">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(2,3)">○</div>
+      <div class="step-title">Practice switching: Em → C</div>
+    </div>
+    <div class="step-body">
+      <p>Hold Em → strum once → lift fingers → place C → strum once. Repeat 5 times.</p>
+      <p>Notice that Em fingers are on A and D strings — and C also uses those same strings, just at different frets. Your fingers know the neighborhood already.</p>
+      <div class="tip-box">🎶 G, Em, C — you now know 3 of the 4 chords of Simply the Best. You're nearly there.</div>
+    </div>
+  </div>
+
+  <button class="done-btn" onclick="markDayDone(2)">✓ Day 3 Complete – Three Chords!</button>
+</div>
+
+<!-- DAY 4 -->
+<div class="day-panel" id="day-3">
+  <br>
+  <div class="day-title">Day 4: The Last Chord – D 🔵</div>
+  <div class="day-goal">Goal: Add D chord and practice switching all 4 chords in the verse pattern.</div>
+
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-3" style="width:0%"></div></div>
+  <div class="progress-label" id="prog-label-3">0 / 4 steps</div>
+
+  <div class="step-card" id="d3s0">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(3,0)">○</div>
+      <div class="step-title">Learn D chord</div>
+    </div>
+    <div class="step-body">
+      <div class="chords-row">
+        <div class="chord-diagram">
+          <div class="chord-name">D</div>
+          <svg class="chord-svg" width="80" height="100" viewBox="0 0 80 100">
+            <rect x="10" y="8" width="60" height="4" fill="#5C3D1E" rx="1"/>
+            <line x1="10" y1="12" x2="10" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="22" y1="12" x2="22" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="34" y1="12" x2="34" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="46" y1="12" x2="46" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="58" y1="12" x2="58" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="70" y1="12" x2="70" y2="95" stroke="#999" stroke-width="1.5"/>
+            <line x1="10" y1="33" x2="70" y2="33" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="54" x2="70" y2="54" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="75" x2="70" y2="75" stroke="#ccc" stroke-width="1"/>
+            <line x1="10" y1="95" x2="70" y2="95" stroke="#ccc" stroke-width="1"/>
+            <!-- D: finger 1 G string fret 2, finger 2 high e fret 2, finger 3 B string fret 3 -->
+            <circle cx="46" cy="43" r="7" fill="#1a6fb5"/>
+            <text x="46" y="47" text-anchor="middle" font-size="9" fill="white" font-weight="bold">1</text>
+            <circle cx="70" cy="43" r="7" fill="#1a6fb5"/>
+            <text x="70" y="47" text-anchor="middle" font-size="9" fill="white" font-weight="bold">2</text>
+            <circle cx="58" cy="64" r="7" fill="#1a6fb5"/>
+            <text x="58" y="68" text-anchor="middle" font-size="9" fill="white" font-weight="bold">3</text>
+            <!-- X on low strings, open on D -->
+            <text x="10" y="6" text-anchor="middle" font-size="9" fill="#cc3333">X</text>
+            <text x="22" y="6" text-anchor="middle" font-size="9" fill="#cc3333">X</text>
+            <text x="34" y="6" text-anchor="middle" font-size="9" fill="#2D6A4F">O</text>
+          </svg>
+        </div>
+        <div style="font-size:12px;color:#555;flex:1;padding-top:6px;line-height:1.9;">
+          Finger 1 → G string, 2nd fret<br>
+          Finger 2 → high e string, 2nd fret<br>
+          Finger 3 → B string, 3rd fret<br>
+          <span style="color:#cc3333">X = skip low E and A strings</span><br>
+          Strum only top 4 strings ✓
+        </div>
+      </div>
+      <div class="tip-box">🔵 D sounds bright and hopeful. It's the chord that leads back into the chorus. Strum it 10 times to get the feel.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d3s1">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(3,1)">○</div>
+      <div class="step-title">All 4 chords in sequence</div>
+    </div>
+    <div class="step-body">
+      <p>Practice this sequence slowly: <strong>G → Em → C → D</strong></p>
+      <p>One strum each. Pause between. Go at whatever speed lets you actually make the switch.</p>
+      <p>Repeat 5 full loops of G → Em → C → D.</p>
+      <div class="tip-box">💡 If one switch is hard (e.g. C to D), practice JUST that one switch 10 times before continuing the full loop.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d3s2">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(3,2)">○</div>
+      <div class="step-title">Verse pattern: G G Em C</div>
+    </div>
+    <div class="step-body">
+      <p>The verse of Simply the Best goes:</p>
+      <p style="font-family:monospace;background:#f5f5f5;padding:8px;border-radius:6px;">G — G — Em — C</p>
+      <p>Strum each chord twice (down-down). So: strum G twice, strum G twice, strum Em twice, strum C twice.</p>
+      <div class="tip-box">🎵 Sing (or hum) "I call you when I need you and my heart's on fire" while you do this. Don't worry how it sounds. The goal is connecting chords to the song.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d3s3">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(3,3)">○</div>
+      <div class="step-title">Rest your fingers, you've earned it</div>
+    </div>
+    <div class="step-body">
+      <p>Seriously. Put the guitar down. Shake out your left hand. Your fingertips are building calluses and your brain is building muscle memory.</p>
+      <p>Tomorrow is the real thing — you'll put it all together and play through the song.</p>
+      <div class="tip-box">🧠 Research shows: sleep consolidates motor memory. Playing before bed and sleeping after = faster progress. So tonight was a great night to practice.</div>
+    </div>
+  </div>
+
+  <button class="done-btn" onclick="markDayDone(3)">✓ Day 4 Complete – All 4 Chords!</button>
+</div>
+
+<!-- DAY 5 -->
+<div class="day-panel" id="day-4">
+  <br>
+  <div class="day-title">Day 5: Play the Song 🎶</div>
+  <div class="day-goal">Goal: Play through Simply the Best, beginning to end. Even if it's slow. You're doing this.</div>
+
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-4" style="width:0%"></div></div>
+  <div class="progress-label" id="prog-label-4">0 / 3 steps</div>
+
+  <div class="step-card" id="d4s0">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(4,0)">○</div>
+      <div class="step-title">Full song chord map – follow along</div>
+    </div>
+    <div class="step-body">
+      <div class="song-section">Verse (repeat x2)</div>
+      <div class="lyric-line"><span class="lyric-chord">G</span> I call you when I need you and my heart's on fire</div>
+      <div class="lyric-line"><span class="lyric-chord">G</span> You come to me wild and wired</div>
+      <div class="lyric-line"><span class="lyric-chord">Em</span> You come to me</div>
+      <div class="lyric-line"><span class="lyric-chord">C</span> And give me everything I need</div>
+
+      <div class="song-section">Pre-Chorus</div>
+      <div class="lyric-line"><span class="lyric-chord">Em</span> And I can't be wrong</div>
+      <div class="lyric-line"><span class="lyric-chord">C</span><span class="lyric-chord">D</span> Take my heart and make it stronger</div>
+
+      <div class="song-section">Chorus</div>
+      <div class="lyric-line"><span class="lyric-chord">G</span> You're simply the best – better than all the rest</div>
+      <div class="lyric-line"><span class="lyric-chord">Em</span> Better than anyone, anyone I've ever met</div>
+      <div class="lyric-line"><span class="lyric-chord">D</span> —</div>
+      <div class="lyric-line"><span class="lyric-chord">G</span> And I'm stuck on your heart, I hang on every word you say</div>
+      <div class="lyric-line"><span class="lyric-chord">Em</span> Well, tear us apart</div>
+      <div class="lyric-line"><span class="lyric-chord">D</span> Baby, I would rather be dead</div>
+
+      <div class="tip-box">🎯 Play ONE section at a time. Master the verse first. Then chorus. Don't try the whole song until each section feels okay on its own.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d4s1">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(4,1)">○</div>
+      <div class="step-title">Play the song slowly, beginning to end</div>
+    </div>
+    <div class="step-body">
+      <p>Put on the Spotify track quietly in the background. Don't try to match the speed. Play at YOUR pace.</p>
+      <p>When you mess up a switch: keep going. Don't restart. Real musicians keep going when they make mistakes. So do you.</p>
+      <div class="tip-box">🎤 If you want to hum or sing along — do it. It doesn't have to sound good. It just has to feel like yours.</div>
+    </div>
+  </div>
+
+  <div class="step-card" id="d4s2">
+    <div class="step-header">
+      <div class="step-check" onclick="toggleStep(4,2)">○</div>
+      <div class="step-title">Play it one more time – for yourself</div>
+    </div>
+    <div class="step-body">
+      <p>No track in the background. Just you and the Taylor.</p>
+      <p>Play through the song once more. Remember: 5 days ago you had never touched a guitar. Today you're playing a love song.</p>
+      <div class="tip-box">💛 That pick in your photo — the red one on the fretboard? Use it. Play the chorus. That's the moment.</div>
+    </div>
+  </div>
+
+  <button class="done-btn" onclick="markDayDone(4)">🎉 I Played It! Day 5 Complete!</button>
+
+  <div class="celebrate" id="celebrate-msg" style="display:none;">
+    <div class="emoji">🎸</div>
+    <h3>You did it, Nastasia.</h3>
+    <p>A Taylor guitar, a Schitt's Creek love song, and five days of showing up when it would have been easier to quit. That's not nothing. That's everything.</p>
+  </div>
+</div>
+
+<script>
+  // state
+  const state = JSON.parse(localStorage.getItem('guitar-app') || '{}');
+  const stepsPerDay = [4, 4, 4, 4, 3];
+
+  function saveState() {
+    localStorage.setItem('guitar-app', JSON.stringify(state));
+  }
+
+  function toggleStep(day, step) {
+    const key = `d${day}s${step}`;
+    state[key] = !state[key];
+    saveState();
+    renderStep(day, step);
+    renderProgress(day);
+  }
+
+  function renderStep(day, step) {
+    const key = `d${day}s${step}`;
+    const card = document.getElementById(`d${day}s${step}`);
+    const check = card.querySelector('.step-check');
+    if (state[key]) {
+      card.classList.add('completed');
+      check.textContent = '✓';
+    } else {
+      card.classList.remove('completed');
+      check.textContent = '○';
+    }
+  }
+
+  function renderProgress(day) {
+    const total = stepsPerDay[day];
+    let done = 0;
+    for (let s = 0; s < total; s++) {
+      if (state[`d${day}s${s}`]) done++;
+    }
+    const pct = Math.round((done / total) * 100);
+    const bar = document.getElementById(`prog-${day}`);
+    const label = document.getElementById(`prog-label-${day}`);
+    if (bar) bar.style.width = pct + '%';
+    if (label) label.textContent = `${done} / ${total} steps`;
+  }
+
+  function markDayDone(day) {
+    state[`day-${day}-done`] = true;
+    saveState();
+    const btns = document.querySelectorAll('.day-btn');
+    btns[day].classList.add('done');
+    if (day === 4) {
+      document.getElementById('celebrate-msg').style.display = 'block';
+    } else {
+      showDay(day + 1);
+    }
+  }
+
+  function showDay(idx) {
+    document.querySelectorAll('.day-panel').forEach((p, i) => {
+      p.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.day-btn').forEach((b, i) => {
+      b.classList.remove('active');
+      if (i === idx) b.classList.add('active');
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // init
+  function init() {
+    for (let d = 0; d < 5; d++) {
+      for (let s = 0; s < stepsPerDay[d]; s++) {
+        renderStep(d, s);
+      }
+      renderProgress(d);
+      if (state[`day-${d}-done`]) {
+        document.querySelectorAll('.day-btn')[d].classList.add('done');
+      }
+    }
+    if (state['day-4-done']) {
+      document.getElementById('celebrate-msg').style.display = 'block';
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>
